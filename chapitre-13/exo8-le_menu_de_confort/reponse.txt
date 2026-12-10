@@ -1,0 +1,11 @@
+Mes libellés :
+1. Déplacement. "Par sauts" : je désigne l'endroit où je veux aller et j'y suis aussitôt, sans marcher. C'est le choix le plus calme. "En marchant" : j'avance sans interruption quand je pousse la manette, comme dans la vie. C'est plus naturel, mais cela peut donner mal au cœur.
+2. Tourner. "Par petits coups" : la vue tourne d'un petit saut à chaque pression, de la taille que je choisis entre 15 et 90 (plus c'est petit, plus il faut appuyer souvent ; plus c'est grand, plus je fais demi-tour vite). "En douceur" : la vue tourne sans s'arrêter, comme quand je tourne vraiment la tête.
+3. Bords sombres quand je bouge. "Aucun" : rien ne s'assombrit. "Léger" : un voile très fin sur les bords. "Moyen" : les bords s'assombrissent nettement. "Fort" : un large cercle sombre ne laisse voir que le centre. Plus c'est sombre, moins j'ai mal au cœur.
+4. Vitesse quand j'avance, de 1000 à 3000. Plus le chiffre est bas, plus j'avance lentement.
+
+Le lecteur :
+J'ai fait lire ces libellés à [qui : prénom ou "un proche", âge approximatif], qui n'a jamais mis de casque. Il a compris : [ses mots exacts, option par option]. Il n'a pas compris ou a compris de travers : [ses mots exacts, ou "rien" si c'est vrai]. Après cela, j'ai changé : [ce que tu as modifié, ou "rien"].
+
+Pourquoi avant :
+Celui qui a besoin de ces réglages est déjà mal à l'aise quand il cherche le menu : il a la tête qui tourne, et il doit alors fouiller dans une salle qui lui fait du mal. On règle donc avant d'entrer, quand on se sent bien et qu'on peut lire tranquillement. Et si la personne n'a rien choisi, ou si une valeur est refusée, le réglage le plus prudent s'applique tout seul : elle n'est jamais exposée au pire par oubli.
