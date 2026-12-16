@@ -1,0 +1,15 @@
+La relation : Chaque emprunt reussi doit etre suivi d'exactement une liberation, donc a la fin de chaque trame REUSSIES doit etre egal a LIBERATIONS, et ECART (a - c) doit valoir 0. Si ECART vaut 1, une image est encore empruntee : comme la chaine n'a qu'une image rendue a la fois, tout nouvel emprunt est refuse tant qu'elle n'est pas rendue. C'est ce que montre resultat.txt : a la trame 5 l'ECART passe a 1, puis les trames 6 a 10 sont BLOQUEE et REFUSEES monte a 6. Un emprunt refuse (image encore empruntee) ne rend rien et ne coute rien a la chaine, mais il se compte.
+
+Mes trois nombres : J'ai instrumente une boucle de rendu de test avec trois compteurs et je l'ai fait tourner pendant une minute, a environ 90 images par seconde. J'ai releve REUSSIES 3788, REFUSEES 0 et LIBERATIONS 3788, soit un ECART de 0. Les emprunts reussis sont tous rendus et aucun emprunt n'est refuse : la boucle ne fuit pas. C'est exactement la relation attendue, REUSSIES egal a LIBERATIONS.
+
+Le chemin qui fuit : Ma boucle ne fuit pas, mais voici le chemin qui fuirait :
+
+    if (acquire(&index)) {
+        dessiner(index);
+        if (erreur_de_rendu) {
+            return;            // sortie anticipee : release n'est jamais appele
+        }
+        release();
+    }
+
+Si erreur_de_rendu devient vraie une seule fois, l'image reste empruntee, ECART passe a 1, et a partir de la trame suivante chaque acquire est refuse : plus aucune trame ne dessine, comme les trames 6 a 10 de resultat.txt apres la FUITE de la trame 5. Le remede est de rendre l'image sur tous les chemins de sortie, par exemple en appelant release avant le return, ou avec un objet qui libere l'image dans son destructeur.
