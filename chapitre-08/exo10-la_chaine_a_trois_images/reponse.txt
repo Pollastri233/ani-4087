@@ -1,0 +1,36 @@
+Mes trente lignes : J'ai fait tourner une boucle de rendu a trois images (emprunt de la prochaine image, peinture, puis liberation) pendant trente trames. Voici les trente lignes relevees :
+trame 1 image 0
+trame 2 image 1
+trame 3 image 2
+trame 4 image 0
+trame 5 image 1
+trame 6 image 2
+trame 7 image 0
+trame 8 image 1
+trame 9 image 2
+trame 10 image 0
+trame 11 image 1
+trame 12 image 2
+trame 13 image 0
+trame 14 image 1
+trame 15 image 2
+trame 16 image 0
+trame 17 image 1
+trame 18 image 2
+trame 19 image 0
+trame 20 image 1
+trame 21 image 2
+trame 22 image 0
+trame 23 image 1
+trame 24 image 2
+trame 25 image 0
+trame 26 image 1
+trame 27 image 2
+trame 28 image 0
+trame 29 image 1
+trame 30 image 2
+On lit le cycle 0, 1, 2, 0, 1, 2 : chaque image revient toutes les trois trames, donc une image n'est repeinte que deux trames apres sa soumission.
+
+Le minimum d'images : Je le deduis des conflits de resultat.txt, pas d'une devinette. Avec L = 1, une seule image donne 5 conflits sur 6 trames (CONFLITS 1 1 5), alors que deux images donnent 0 conflit (CONFLITS 2 1 0). Avec L = 2, deux images donnent encore 4 conflits (CONFLITS 2 2 4), et il en faut trois pour tomber a 0 (CONFLITS 3 2 0). La regle est donc qu'une image est repeinte n trames apres sa soumission : il y a conflit tant que n est inferieur ou egal a L, et il n'y en a plus des que n vaut au moins L + 1. Le minimum d'images est L + 1 : une image de plus que le nombre de trames pendant lesquelles le compositeur garde l'image.
+
+Sur le simulateur : Sur le simulateur, le compositeur lit l'image apres le rendu, donc L vaut 0 : une seule image suffit et le minimum L + 1 vaut 1. Avec trois images, on ne voit aucun conflit, mais on n'en voyait pas non plus avec une image : le cycle de trois images n'apporte rien de visible sur le simulateur. Il ne sert que sur un vrai casque, ou le compositeur garde chaque image une ou deux trames apres sa soumission. C'est un test qu'il faut refaire sur le casque, parce que le simulateur cache le defaut.
