@@ -1,0 +1,5 @@
+La carte du lieu : Je garderais l'ancrage à la main. Une carte consultée de temps en temps ne doit pas occuper la vue en permanence : on lève la main pour la regarder, puis on la baisse. L'utilisateur choisit le moment, la distance et l'orientation, et la carte reste disponible partout où il va, contrairement à un panneau ancré au monde qu'il faudrait retrouver.
+
+Le corps : À l'image 2, seule la tête a tourné d'un quart de tour. Le panneau ancré au corps reste en (0, -400) et passe HORS de la vue, car il suit la position de la tête mais jamais son lacet. C'est ce qu'on veut : un outil reste à une place stable autour de soi, ne gêne pas quand on regarde ailleurs, et se retrouve en revenant face à lui.
+
+La tête : Le panneau ancré à la tête est toujours VU, mais il tourne avec elle. Son écart au centre du regard reste constant : dans cet exercice, il est décalé sur le côté, et tourner la tête vers lui le déplace d'autant. On ne peut jamais l'amener au centre du regard, seuls les yeux peuvent le viser, ce qui fatigue vite. Il masque aussi en permanence une partie de la scène.
