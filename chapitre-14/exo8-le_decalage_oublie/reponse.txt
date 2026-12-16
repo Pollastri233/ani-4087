@@ -1,0 +1,5 @@
+Ce qu'on entend : De l'image 4 à l'image 6, le visiteur a avancé de quatre mètres et a dépassé la source, située à trois mètres du départ. L'auditeur SANS reste au point de départ : la source lui semble toujours à environ trois mètres, comme au début, alors qu'elle est en réalité à un mètre environ. À l'image 4, il l'entend encore devant, à 3000 mm, alors qu'elle est 1000 mm derrière. Aux images 5 et 6, le côté est inversé : DROITE au lieu de GAUCHE, puis GAUCHE au lieu de DROITE.
+
+La correction : position_auditeur = position_tete + decalage_monde;
+
+Pourquoi personne ne le signale : La position de la tête seule est une valeur parfaitement valide. Le moteur audio reçoit des nombres cohérents et calcule normalement : aucune exception, aucun pointeur invalide, aucune erreur de compilation. Il ne peut pas savoir que la scène a été décalée. L'image étant correcte, seule l'écoute attentive d'un visiteur qui se déplace révèle le défaut.
