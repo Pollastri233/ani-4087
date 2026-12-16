@@ -1,0 +1,17 @@
+Images paires et impaires : Avec deux images, le mode D (lecture apres ReleaseImage) alterne avec le mode P (lecture avant ReleaseImage). Aux trames impaires, qui lisent apres la liberation, la position montree est celle de la trame qui vient d'etre peinte : 10, 30, 50, 70. Aux trames paires, qui lisent avant la liberation, l'index designe l'image de la trame d'avant : la position montree reste a 10, 30, 50, 70 au lieu de 20, 40, 60, 80. Les sauts de resultat.txt valent donc 0, 20, 0, 20, 0, 20, 0 : SAUT MIN 0, SAUT MAX 20, TREMBLE OUI. En moyenne la camera avance bien de 10 mm par trame, mais l'oeil voit un mouvement a -> arret -> double saut, c'est le tremblement. Ce n'est pas le retard d'une trame qui est en cause (un decalage constant ne tremble pas) : c'est l'alternance entre une lecture juste et une lecture en retard.
+
+Avec une seule image : Avec n egal a 1, il n'y a qu'un seul emplacement, donc tous les modes donnent le meme index et la meme trame montree. J'ai relance le programme avec n egal a 1 sur la meme suite de modes, et voici la sortie recopiee :
+1 10 -
+2 20 10
+3 30 10
+4 40 10
+5 50 10
+6 60 10
+7 70 10
+8 80 10
+SAUT MIN 10
+SAUT MAX 10
+TREMBLE NON
+Tous les sauts valent 10 : SAUT MIN 10, SAUT MAX 10, TREMBLE NON. Le mouvement est parfaitement regulier. La faute existe pourtant toujours dans le code, mais une chaine d'une seule image la cache, comme le simulateur : on ne la voit que sur un vrai casque avec plusieurs images.
+
+La bonne lecture : Il faut lire l'index de la derniere image relachee apres ReleaseImage. Apres la liberation, (prochaine + n - 1) % n designe l'image que l'on vient de peindre et de rendre, donc la trame courante. Avant la liberation, la meme formule designe l'image de la trame d'avant, ce qui donne le retard d'une trame. Si on lit toujours apres ReleaseImage (mode D sur toutes les trames), la position montree suit la camera sans jamais trembler.
