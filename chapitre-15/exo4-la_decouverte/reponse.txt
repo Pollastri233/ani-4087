@@ -1,0 +1,8 @@
+Le silence :
+On retire un hôte d'après son âge parce qu'aucun départ n'est annoncé de façon fiable. Un hôte débranché, planté ou sorti du réseau ne peut plus rien envoyer, donc aucun message de départ n'arrive. La seule preuve de sa présence est qu'il continue d'émettre des balises : au-delà du délai T sans balise, on le considère comme parti.
+
+Le délai :
+La dernière balise de B02 date de 1400 et il est retiré à 4500, soit 3100 ms plus tard, alors que T vaut 3000 ms. À 4400, son âge vaut exactement 3000 : il reste affiché, car le retrait exige un âge strictement plus grand que T. De plus, les retraits ne sont faits qu'au traitement d'un événement : il faut attendre celui de 4500 pour constater le départ.
+
+Le diagnostic :
+J'essaie d'abord de me connecter à l'hôte directement par son adresse IP, sans passer par la découverte. Si la connexion directe échoue, je cherche du côté du réseau : même sous-réseau, pare-feu, isolation des clients sur le Wi-Fi. Si elle réussit, les deux machines communiquent et le problème concerne la diffusion : balises bloquées par le réseau, ou erreur dans le code de découverte (port, adresse de diffusion). C'est seulement ensuite que je soupçonne le code.
