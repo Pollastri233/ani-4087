@@ -1,0 +1,8 @@
+Avec la borne :
+De 50 à 150 ms, le partenaire voit la personne continuer d'avancer, de 60 à 180 mm. Ensuite le silence dépasse la borne de 100 ms : elle reste figée à 180 mm, au moins jusqu'à 1000 ms. Une fois le silence strictement supérieur à 1000 ms (après 1050 ms), elle n'est plus affichée : on le constate à 1100 ms et jusqu'à 2000 ms. Elle ne sort jamais de la salle.
+
+Sans la borne :
+La personne continue de glisser à 1,2 mm par ms alors qu'aucun paquet n'arrive : 480 mm à 400 ms, 1200 mm à 1000 ms, 2400 mm à 2000 ms. Elle atteint la limite de 2000 mm vers 1667 ms et la dépasse ensuite ; le premier instant affiché où elle est hors de la salle est 1700 ms, à 2040 mm. Elle traverse donc le mur.
+
+Plausible :
+Une tête arrêtée reste à une position proche de la dernière observée, et une personne réelle peut très bien s'immobiliser. Une tête qui glisse invente un mouvement que rien ne confirme, avec une erreur qui grandit à chaque image, jusqu'à traverser les murs. On finit par la retirer parce qu'après un long silence on ne sait plus rien d'elle : elle est peut-être partie, et la laisser affichée ferait croire qu'elle est encore là.
