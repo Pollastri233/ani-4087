@@ -1,0 +1,8 @@
+Ce que j'ai mesuré :
+J'ai empaqueté mon programme (exécutable, plus les symboles .pdb s'ils sont produits, dans une archive zip) dans les deux configurations. Taille en mise au point : 34.8 Ko. Taille en livrable : 11.8 Ko. Démarrage en mise au point : 1025.7 ms. Démarrage en livrable : 1027.2 ms. Pour le démarrage, j'ai chronométré avec Measure-Command le lancement complet du programme (démarrage, lecture de l'entrée et fin) onze fois par configuration, écarté la première mesure, souvent plus lente, et pris la médiane des dix autres.
+
+Les fausses alertes :
+La scène 2 prend 18,0 ms en mise au point, au-delà du budget de 11,1 ms à 90 images par seconde. En ne mesurant que cette configuration, on l'aurait déclarée trop lente et on aurait passé du temps à l'optimiser (simplifier la scène, retoucher le code). Or en livrable elle prend 10,4 ms et tient déjà le budget : ce travail aurait été perdu, avec le risque de dégrader la scène pour rien.
+
+On mesure ce qu'on livre :
+Je mesurerai désormais la configuration livrable, car c'est elle que l'utilisateur exécute. La mise au point ajoute des informations de débogage et désactive les optimisations : elle sert à chercher les erreurs, pas à juger les performances. Les décisions d'optimisation seront prises sur les temps de la version livrable.
